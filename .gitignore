@@ -1,0 +1,19 @@
+# environnement
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# données téléchargées (python scripts/download_nab.py)
+data/raw/
+data/labels/
+
+# divers
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# gros fichier régénérable (python scripts/run_benchmark.py)
+results/scores.npz
