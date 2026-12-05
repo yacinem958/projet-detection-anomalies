@@ -10,6 +10,19 @@ Streamlit permet de les tester.
 
 ![Exemple de détection](results/figures/07_exemple_rds_cpu.png)
 
+## Lancer la démo
+
+**En ligne, sans rien installer :** *lien à ajouter après le déploiement (voir [docs/deploiement.md](docs/deploiement.md))*
+
+**Sur son ordinateur :** il faut seulement [Python](https://www.python.org/downloads/) (3.10 ou plus,
+cocher « Add python.exe to PATH » à l'installation). Ensuite :
+
+- **Windows** : double-cliquer sur `lancer_demo.bat`
+- **macOS / Linux** : lancer `./lancer_demo.sh` dans un terminal
+
+Le premier lancement installe tout ce qu'il faut, en 2 à 5 minutes. Les suivants sont immédiats.
+L'application s'ouvre dans le navigateur ; pour l'arrêter, il suffit de fermer la fenêtre noire.
+
 ## Résultats en bref
 
 À **budget d'alarmes égal** (chaque méthode a droit à 1 alarme par jour et par série en moyenne ;
@@ -42,12 +55,13 @@ Ce que j'en retiens pour l'instant :
 ├── app/
 │   ├── streamlit_app.py      application de démonstration
 │   └── about.md              texte de l'onglet « À propos »
-├── data/                     (créé par le script de téléchargement, non versionné)
+├── data/                     séries et labels NAB (inclus, ~2 Mo)
 ├── docs/
 │   ├── gestion_projet.md     Gantt, jalons, backlog, risques
 │   ├── plan_rapport.md       plan du rapport final
 │   ├── etat_de_l_art.md      notes de lecture + bibliographie
 │   ├── journal.md            journal de bord (décisions, essais ratés)
+│   ├── deploiement.md        mise en ligne sur Streamlit Community Cloud
 │   ├── planning.csv          source du Gantt
 │   └── gantt.png
 ├── notebooks/
@@ -66,10 +80,12 @@ Ce que j'en retiens pour l'instant :
 │   ├── calibration.py        calibration des seuils par budget d'alarmes
 │   └── plots.py              figures matplotlib
 ├── tests/                    tests unitaires (évaluation, features)
-└── requirements.txt
+├── lancer_demo.bat / .sh     lancement de l'appli en un double-clic
+├── requirements.txt          dépendances de l'appli
+└── requirements-dev.txt      + notebooks et tests
 ```
 
-## Installation
+## Installation manuelle (pour développer)
 
 Python 3.10 ou plus récent (développé avec 3.15).
 
@@ -80,9 +96,11 @@ python -m venv .venv
 # Linux / macOS
 source .venv/bin/activate
 
-pip install -r requirements.txt
-python scripts/download_nab.py        # ~2 Mo, données + labels NAB
+pip install -r requirements-dev.txt   # appli + notebooks + tests
 ```
+
+Les données NAB sont incluses dans le dépôt (`data/`). Pour les re-télécharger :
+`python scripts/download_nab.py`.
 
 ## Utilisation
 
