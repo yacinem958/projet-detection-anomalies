@@ -18,9 +18,6 @@ Rendus officiels :
 
 ![Gantt](gantt.png)
 
-Le fichier source est [`planning.csv`](planning.csv). Pour régénérer l'image :
-`python scripts/make_gantt.py`.
-
 Version texte (rendu automatique sur GitHub / GitLab) :
 
 ```mermaid
@@ -85,7 +82,7 @@ Priorités en MoSCoW (**M**ust / **S**hould / **C**ould / **W**on't pour cette a
 
 | # | Élément | Priorité | État |
 |---|---|---|---|
-| B1 | Script de téléchargement reproductible des données NAB | M | ✅ fait |
+| B1 | Récupération des données NAB (17 séries + labels) | M | ✅ fait |
 | B2 | Chargement série + labels (points et fenêtres) | M | ✅ fait |
 | B3 | Remise sur grille régulière de 5 min (trous, décalages d'horodatage) | M | ✅ fait |
 | B4 | Passage en log des métriques à queue lourde (octets) | S | ✅ fait |
@@ -127,8 +124,8 @@ Priorités en MoSCoW (**M**ust / **S**hould / **C**ould / **W**on't pour cette a
 | B25 | Appli : comparaison des méthodes sur une série | S | ✅ fait |
 | B26 | Appli : import d'un CSV utilisateur | C | ✅ fait (sans évaluation, pas de labels) |
 | B27 | Appli : rejeu « temps réel » (les points arrivent un par un) | C | à faire |
-| B28 | Déploiement sur Streamlit Community Cloud | C | à faire |
-| B29 | Tests unitaires sur l'évaluation | S | ✅ fait (base) |
+| B28 | Déploiement sur Streamlit Community Cloud | C | ✅ fait |
+| B29 | Tests unitaires sur l'évaluation | S | à faire |
 | B30 | Pré-rapport | M | en cours |
 | B31 | Rapport final + soutenance | M | à faire |
 

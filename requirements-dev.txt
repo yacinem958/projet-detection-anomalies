@@ -1,4 +1,0 @@
-# En plus, pour les notebooks et les tests
--r requirements.txt
-jupyter
-pytest

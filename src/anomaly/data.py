@@ -85,7 +85,7 @@ def _load_labels() -> tuple[dict, dict]:
 def list_series() -> list[str]:
     if not DATA_DIR.exists():
         raise FileNotFoundError(
-            f"{DATA_DIR} introuvable. Lancer d'abord : python scripts/download_nab.py"
+            f"{DATA_DIR} introuvable (données NAB absentes)"
         )
     return sorted(p.stem for p in DATA_DIR.glob("*.csv"))
 

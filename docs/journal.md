@@ -12,7 +12,7 @@ Format : date, ce qui a été fait, décisions, questions ouvertes.
 
 **Fait**
 
-- Script de téléchargement des 17 séries `realAWSCloudwatch` + labels NAB.
+- Récupération des 17 séries `realAWSCloudwatch` + labels NAB.
 - Exploration : quelques pas de temps irréguliers, distributions très asymétriques, compteurs
   d'octets nuls 80-90 % du temps, peu de saisonnalité journalière. Les fenêtres d'anomalie
   couvrent environ 10 % de chaque série.

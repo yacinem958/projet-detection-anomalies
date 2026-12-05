@@ -15,14 +15,7 @@ Streamlit permet de les tester.
 **En ligne, sans rien installer : https://detection-anomalies.streamlit.app**
 (si l'application dort, cliquer sur le bouton pour la réveiller et patienter ~30 s)
 
-**Sur son ordinateur :** il faut seulement [Python](https://www.python.org/downloads/) (3.10 ou plus,
-cocher « Add python.exe to PATH » à l'installation). Ensuite :
-
-- **Windows** : double-cliquer sur `lancer_demo.bat`
-- **macOS / Linux** : lancer `./lancer_demo.sh` dans un terminal
-
-Le premier lancement installe tout ce qu'il faut, en 2 à 5 minutes. Les suivants sont immédiats.
-L'application s'ouvre dans le navigateur ; pour l'arrêter, il suffit de fermer la fenêtre noire.
+En local, voir [Installation](#installation).
 
 ## Résultats en bref
 
@@ -56,23 +49,19 @@ Ce que j'en retiens pour l'instant :
 ├── app/
 │   ├── streamlit_app.py      application de démonstration
 │   └── about.md              texte de l'onglet « À propos »
-├── data/                     séries et labels NAB (inclus, ~2 Mo)
+├── data/                     séries et labels NAB (realAWSCloudwatch)
 ├── docs/
 │   ├── gestion_projet.md     Gantt, jalons, backlog, risques
+│   ├── gantt.png
 │   ├── plan_rapport.md       plan du rapport final
 │   ├── etat_de_l_art.md      notes de lecture + bibliographie
-│   ├── journal.md            journal de bord (décisions, essais ratés)
-│   ├── deploiement.md        mise en ligne sur Streamlit Community Cloud
-│   ├── planning.csv          source du Gantt
-│   └── gantt.png
+│   └── journal.md            journal de bord (décisions, essais ratés)
 ├── notebooks/
 │   ├── 01_exploration.ipynb  exploration et préparation des données
 │   └── 02_experiences.ipynb  comparaison des méthodes, analyse des faux positifs
 ├── results/                  tableaux CSV et figures produits par le benchmark
 ├── scripts/
-│   ├── download_nab.py       téléchargement des données
-│   ├── run_benchmark.py      benchmark complet → results/
-│   └── make_gantt.py         génération du Gantt
+│   └── run_benchmark.py      benchmark complet → results/
 ├── src/anomaly/
 │   ├── data.py               chargement des séries et des labels
 │   ├── features.py           prétraitement et features (toutes causales)
@@ -80,28 +69,18 @@ Ce que j'en retiens pour l'instant :
 │   ├── evaluation.py         métriques point par point et par événement, faux positifs
 │   ├── calibration.py        calibration des seuils par budget d'alarmes
 │   └── plots.py              figures matplotlib
-├── tests/                    tests unitaires (évaluation, features)
-├── lancer_demo.bat / .sh     lancement de l'appli en un double-clic
-├── requirements.txt          dépendances de l'appli
-└── requirements-dev.txt      + notebooks et tests
+└── requirements.txt
 ```
 
-## Installation manuelle (pour développer)
+## Installation
 
-Python 3.10 ou plus récent (développé avec 3.15).
+Python 3.10 ou plus récent.
 
 ```bash
 python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# Linux / macOS
-source .venv/bin/activate
-
-pip install -r requirements-dev.txt   # appli + notebooks + tests
+.venv\Scripts\activate          # Windows  (Linux / macOS : source .venv/bin/activate)
+pip install -r requirements.txt
 ```
-
-Les données NAB sont incluses dans le dépôt (`data/`). Pour les re-télécharger :
-`python scripts/download_nab.py`.
 
 ## Utilisation
 
@@ -112,12 +91,11 @@ streamlit run app/streamlit_app.py
 # refaire tout le benchmark (≈ 4 min) : tableaux + figures dans results/
 python scripts/run_benchmark.py
 
-# tests
-python -m pytest tests/
+# ouvrir les notebooks (nécessite : pip install jupyter)
+jupyter notebook notebooks/
 ```
 
-Les notebooks s'ouvrent avec `jupyter notebook notebooks/`. Le notebook 02 relit les scores
-sauvegardés par le benchmark : il faut lancer `run_benchmark.py` une fois avant.
+Le notebook 02 relit les scores sauvegardés par le benchmark : lancer `run_benchmark.py` une fois avant.
 
 ## Méthodologie
 

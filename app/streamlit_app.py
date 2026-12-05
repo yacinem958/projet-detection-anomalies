@@ -83,7 +83,7 @@ if source.startswith("Séries"):
     try:
         names = get_series_names()
     except FileNotFoundError:
-        st.error("Données absentes. Lancer d'abord `python scripts/download_nab.py`.")
+        st.error("Données introuvables : le dossier data/raw/realAWSCloudwatch est absent.")
         st.stop()
     default = names.index("rds_cpu_utilization_e47b3b") if "rds_cpu_utilization_e47b3b" in names else 0
     name = st.sidebar.selectbox("Série", names, index=default)
@@ -202,7 +202,7 @@ with tab_detect:
     ymax = max(2.5 * threshold, float(np.nanpercentile(scores[train_end:], 99.5)))
     fig.update_yaxes(title_text="score", row=2, col=1,
                      range=[min(0.0, float(np.nanmin(scores))), ymax])
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     st.caption("Zones rouges = fenêtres d'anomalie labellisées par le NAB, pointillés = instant exact. "
                "Zone grise = période d'apprentissage (15 % de la série), non évaluée.")
 
@@ -223,7 +223,7 @@ with tab_detect:
                 "verdict": ("✅ vraie anomalie" if ok else f"❌ fausse alarme ({fp_cats.get(idx[al.start], '?')})")
                 if has_labels else "—",
             })
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
         st.caption("Avec le regroupement choisi, la liste peut différer légèrement du décompte "
                    "officiel (qui regroupe toujours à 30 min).")
 
@@ -246,7 +246,7 @@ with tab_compare:
             else:
                 rows.append({"méthode": m, "alarmes": len(to_alarms(fl))})
             prog.progress((i + 1) / len(methods))
-        st.dataframe(pd.DataFrame(rows).style.format(precision=2), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows).style.format(precision=2), width="stretch", hide_index=True)
 
 with tab_global:
     path = RESULTS / "benchmark_budget.csv"
@@ -264,13 +264,13 @@ with tab_global:
         show["anomalies détectées"] = show["anomalies détectées"].fillna("—")
         st.dataframe(show.style.format(precision=3, na_rep="—")
                      .format("{:.0f}", subset=["alarmes"], na_rep="—"),
-                     use_container_width=True, hide_index=True)
+                     width="stretch", hide_index=True)
         st.caption("Hasard = alarmes tirées au hasard, même nombre que les méthodes "
                    "(moyenne sur 50 tirages). C'est le plancher à battre.")
         figs = sorted((RESULTS / "figures").glob("*.png"))
         cols = st.columns(2)
         for i, f in enumerate(figs[1:6]):
-            cols[i % 2].image(str(f), use_container_width=True)
+            cols[i % 2].image(str(f), width="stretch")
 
 with tab_about:
     st.markdown((ROOT / "app" / "about.md").read_text(encoding="utf-8"))
