@@ -1,0 +1,17 @@
+{
+  "budget_alarms_per_day": 1.0,
+  "thresholds": {
+    "Z-score glissant": 4.420935785500121,
+    "IQR glissant": 17.42826739841432,
+    "Isolation Forest": 1.0754473401524025,
+    "LOF": 2.6317405268449487,
+    "Autoencodeur": 0.8708992821625309,
+    "Isolation Forest réentraîné": 1.0583184780516888,
+    "Ensemble (médiane)": 0.9519261289889179
+  },
+  "ensemble_members": [
+    "Z-score glissant",
+    "Isolation Forest réentraîné",
+    "Autoencodeur"
+  ]
+}
