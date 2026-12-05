@@ -1,4 +1,4 @@
-# Détection intelligente d'anomalies — supervision d'infrastructure IT
+# Détection intelligente d'anomalies / supervision d'infrastructure IT
 
 Projet d'ingénierie de 4e année, 2026-2027 (projet n°18, encadrant : M. Sasportas)
 
