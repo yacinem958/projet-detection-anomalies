@@ -12,7 +12,8 @@ Streamlit permet de les tester.
 
 ## Lancer la démo
 
-**En ligne, sans rien installer :** *lien à ajouter après le déploiement (voir [docs/deploiement.md](docs/deploiement.md))*
+**En ligne, sans rien installer : https://detection-anomalies.streamlit.app**
+(si l'application dort, cliquer sur le bouton pour la réveiller et patienter ~30 s)
 
 **Sur son ordinateur :** il faut seulement [Python](https://www.python.org/downloads/) (3.10 ou plus,
 cocher « Add python.exe to PATH » à l'installation). Ensuite :
