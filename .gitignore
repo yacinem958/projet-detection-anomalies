@@ -5,9 +5,8 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 
-# données téléchargées (python scripts/download_nab.py)
-data/raw/
-data/labels/
+# Les données NAB (~2 Mo) sont versionnées pour que le projet marche
+# directement après un clone. Script de re-téléchargement : scripts/download_nab.py
 
 # divers
 .DS_Store

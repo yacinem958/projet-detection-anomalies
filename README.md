@@ -1,6 +1,6 @@
 # Détection intelligente d'anomalies — supervision d'infrastructure IT
 
-Projet d'ingénierie de 4e année, ECAM-EPMI, 2026-2027 (projet n°18, encadrant : R. Sasportas).
+Projet d'ingénierie de 4e année, 2026-2027 (projet n°18, encadrant : M. Sasportas)
 
 On cherche à repérer automatiquement les comportements anormaux de serveurs (pics de CPU, chutes de
 trafic, changements de régime) à partir de métriques collectées toutes les 5 minutes par AWS CloudWatch.
